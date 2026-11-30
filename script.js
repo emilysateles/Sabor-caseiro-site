@@ -46,11 +46,30 @@ function desenhaLista(){
     if(img){ const im = d.querySelector("img"); im.src = IMGS[img]; im.alt = nome; im.loading = "lazy"; }
     d.querySelector("b").textContent = nome;
     if(desc) d.querySelector("small").textContent = desc;
+    const qtd = carrinho[nome] ? carrinho[nome].q : 0;
+    const ctrl = document.createElement("div");
+    ctrl.className = "controle-qtd";
+
+    if (qtd > 0) {
+      const menos = document.createElement("button");
+      menos.className = "menos"; menos.type = "button"; menos.textContent = "−";
+      menos.setAttribute("aria-label", "Remover " + nome);
+      menos.onclick = () => {
+       carrinho[nome].q--
+if (carrinho[nome].q <= 0) delete carrinho[nome];        desenhaCarrinho();
+        desenhaLista();
+      };
+      const span = document.createElement("span");
+      span.className = "qtd"; span.textContent = qtd;
+      ctrl.append(menos, span);
+    }
+
     const m = document.createElement("button");
     m.className = "mais"; m.type = "button"; m.textContent = "+";
     m.setAttribute("aria-label","Adicionar "+nome);
-    m.onclick = ()=>addItem(nome, preco);
-    d.appendChild(m);
+    m.onclick = ()=>{ addItem(nome, preco); desenhaLista(); };
+    ctrl.appendChild(m);
+    d.appendChild(ctrl);
     lista.appendChild(d);
   });
 }

@@ -84,6 +84,12 @@ section{padding:76px 0}
 .item .preco{font-weight:700;color:var(--queijo);white-space:nowrap}
 .mais{width:38px;height:38px;border-radius:50%;border:0;background:var(--tomate);color:#fff;font-size:1.3rem;font-weight:700;cursor:pointer;flex:none}
 .mais:hover{background:#8c2616}
+
+/* ADICIONE ESTAS 4 LINHAS ABAIXO DA LINHA 86: */
+.controle-qtd{display:flex;align-items:center;gap:8px;flex:none}
+.controle-qtd .qtd{font-weight:700;min-width:18px;text-align:center;color:var(--creme)}
+.menos{width:38px;height:38px;border-radius:50%;border:1px solid #6a4f38;background:transparent;color:var(--creme);font-size:1.3rem;font-weight:700;cursor:pointer;flex:none}
+.menos:hover{border-color:var(--tomate);background:rgba(181,56,42,.2)}
 @media(max-width:760px){.lista{grid-template-columns:1fr}}
 .extras{margin-top:26px;color:var(--suave)}
 
