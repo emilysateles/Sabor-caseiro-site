@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabor Caseiro – Pizzaria e Petiscos em Seabra-BA</title>
+<meta name="description" content="Pizzas, petiscos, porções, bolinhos gourmet e bebidas em Seabra-BA. Peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap topo">
+    <a class="logo" href="#inicio">Sabor Caseiro</a>
+    <nav aria-label="Principal">
+      <a href="#pizzas">Pizzas</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#entrega">Entrega</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn" href="#entrega">Fazer pedido</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Pizza de casa, <span>feita com capricho.</span></h1>
+        <p>Restaurante e pizzaria no centro de Seabra. Pizzas, petiscos, porções, bolinhos gourmet e camarão, com tempero de casa e um toque de sofisticação. Monte seu pedido e mande pelo WhatsApp.</p>
+        <div class="acoes">
+          <a class="btn claro" href="#cardapio">Ver cardápio</a>
+          <a class="btn borda" href="https://api.whatsapp.com/send?phone=5575999662458&text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+      </div>
+      <figure class="foto inclina"><img src="img/tomate-manjericao.jpg" alt="Pizza com tomate cereja e folhas de manjericão" width="948" height="668"><figcaption>Pizza assada na hora, do jeito que a gente gosta de servir.</figcaption></figure>
+    </div>
+  </div>
+
+  <section id="pizzas">
+    <div class="wrap">
+      <h2 class="titulo">Pizzas</h2>
+      <p class="sub">Doce ou salgada, com ou sem borda, pizza é gostosa de qualquer jeito. Toque no tamanho para escolher os sabores. Com 2 ou 3 sabores, vale o preço do sabor mais caro.</p>
+      <div class="tamanhos" id="tamanhos"></div>
+      <div class="painel" id="painel" hidden tabindex="-1" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="cardapio">
+    <div class="wrap">
+      <h2 class="titulo">Cardápio</h2>
+      <p class="sub">Toque no + para colocar no pedido. Os valores são os mesmos do nosso cardápio digital.</p>
+      <div class="abas" role="tablist" aria-label="Categorias"></div>
+      <div class="lista" id="lista" role="tabpanel"></div>
+      <p class="extras">Também temos <b>Molho do Chef</b> e <b>Cervejas Long Neck</b>. Consulte os valores pelo WhatsApp. As imagens dos itens são meramente ilustrativas.</p>
+    </div>
+  </section>
+
+  <section id="maispedidas">
+    <div class="wrap">
+      <h2 class="titulo">Mais pedidas</h2>
+      <p class="sub">As pizzas que os clientes mais pedem aqui na casa.</p>
+      <div class="car-botoes"><button type="button" class="car-b" id="maisPrev" aria-label="Anterior">‹</button><button type="button" class="car-b" id="maisNext" aria-label="Próxima">›</button></div>
+      <div class="mais-grade" id="maisGrade" tabindex="0" aria-label="Pizzas e pratos mais pedidos"></div>
+    </div>
+  </section>
+
+  <section id="entrega">
+    <div class="wrap">
+      <h2 class="titulo">Seu cadastro</h2>
+      <p class="sub">Usamos essas informações para identificar e preparar o seu pedido. Ele chega pronto no nosso WhatsApp.</p>
+      <div class="carrinho">
+        <div id="itens"></div>
+        <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+        <input class="cx" id="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name">
+        <select class="cx" id="tipo" aria-label="Retirada ou entrega">
+          <option value="Retirar no local">Retirar no local</option>
+          <option value="Entrega">Entrega</option>
+        </select>
+        <div id="endereco" hidden>
+          <input class="cx" id="rua" placeholder="Rua" aria-label="Rua" autocomplete="address-line1">
+          <div class="dupla">
+            <input class="cx" id="bairro" placeholder="Bairro" aria-label="Bairro">
+            <input class="cx" id="numero" placeholder="Número da casa" aria-label="Número da casa" inputmode="numeric">
+          </div>
+        </div>
+        <select class="cx" id="pagto" aria-label="Forma de pagamento">
+          <option value="">Selecione a forma de pagamento</option>
+          <option>Pix</option>
+          <option>Dinheiro</option>
+          <option>Cartão de débito</option>
+          <option>Cartão de crédito</option>
+        </select>
+        <input class="cx" id="obs" placeholder="Observações (sem cebola, troco para...)" aria-label="Observações">
+        <p id="erro" class="erro" role="alert"></p>
+        <button class="btn" id="enviar" type="button">Enviar pedido pelo WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <h2 class="titulo">Venha nos visitar</h2>
+      <p class="sub">Estamos na Rua Ana Nery, nº 169-B, no bairro Centro, em Seabra.</p>
+      <div class="cont">
+        <div>
+          <p><b>Endereço</b><br>Rua: Ana Nery<br>Número: 169-B<br>Bairro: Centro<br>Seabra, Bahia</p>
+          <p><b>Telefones</b><br>(75) 3331-2458<br>(75) 99966-2458</p>
+        </div>
+        <div>
+          <p><b>Redes sociais</b></p>
+          <div class="redes">
+            <a class="btn" href="https://api.whatsapp.com/send?phone=5575999662458&text=Ol%C3%A1!" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn" href="https://www.instagram.com/saborcaseiro_seabra/" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn" href="https://www.facebook.com/SaborCaseiroSeabra/" target="_blank" rel="noopener">Facebook</a>
+            <a class="btn" href="https://goo.gl/maps/b6moHoNetcQ21D9Y7" target="_blank" rel="noopener">Como chegar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© Sabor Caseiro, Seabra-BA. Todos os direitos reservados.</div></footer>
+
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" class="lb-x" aria-label="Fechar">×</button><figure class="lb-box"><img alt=""><figcaption><h3></h3><p class="lb-desc"></p><p class="lb-preco"></p></figcaption></figure></div>
+
+<a class="zap" href="https://api.whatsapp.com/send?phone=5575999662458&text=Ol%C3%A1!" target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="script.js"></script>
+</body>
+</html>

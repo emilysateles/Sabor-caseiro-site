@@ -1,0 +1,145 @@
+/* =====================================================================
+   CONFIGURAÇÕES DO SITE  -  É AQUI QUE VOCÊ MUDA TUDO
+   ---------------------------------------------------------------------
+   Como editar:
+   - Mudar um preço ou nome: altere o texto/número entre aspas e salve.
+   - Trocar uma foto: coloque o arquivo na pasta "img" e escreva o nome
+     dele no campo foto (ex.: foto: "img/minha-foto.jpg").
+   - Item sem foto: deixe foto: "".
+   - Para apagar um item, apague a linha inteira dele.
+   - Para adicionar, copie uma linha, cole embaixo e troque os dados.
+   - Cuidado para não apagar as vírgulas e as aspas.
+   ===================================================================== */
+
+/* ---------- 1) DADOS DA LOJA ---------- */
+const LOJA = {
+  // WhatsApp que RECEBE OS PEDIDOS (55 + DDD + número, só números)
+  whatsappPedidos: "5575983745577",
+
+  // WhatsApp dos botões "Chamar no WhatsApp" do site
+  whatsappContato: "5575999662458",
+
+  telefones: ["(75) 3331-2458", "(75) 99966-2458"],
+
+  endereco: {
+    rua: "Ana Nery",
+    numero: "169-B",
+    bairro: "Centro",
+    cidade: "Seabra, Bahia"
+  },
+
+  instagram: "https://www.instagram.com/saborcaseiro_seabra/",
+  facebook: "https://www.facebook.com/SaborCaseiroSeabra/",
+  mapa: "https://goo.gl/maps/b6moHoNetcQ21D9Y7"
+};
+
+/* ---------- 2) TAMANHOS DAS PIZZAS ---------- */
+// id deve ser igual ao nome usado em "precos" de cada pizza (grande, media, pequena)
+const TAMANHOS = [
+  { id: "grande",  nome: "Grande",  maxSabores: 3, foto: "img/calabresa.jpg",         posicaoFoto: "center" },
+  { id: "media",   nome: "Média",   maxSabores: 3, foto: "img/tomate-manjericao.jpg", posicaoFoto: "center" },
+  { id: "pequena", nome: "Pequena", maxSabores: 2, foto: "img/calabresa.jpg",         posicaoFoto: "85% 60%" }
+];
+
+/* ---------- 3) SABORES DAS PIZZAS ---------- */
+// precos: { grande: 85, media: 75 }  ->  quando você souber os preços da
+// pequena, é só acrescentar  pequena: 50  e ela passa a funcionar sozinha.
+// doce: true coloca o sabor na parte "Doces" da lista.
+const PIZZAS = [
+  { nome: "Atum", desc: "Mussarela, atum e cebola", precos: { grande: 85, media: 75 } },
+  { nome: "Bacalhau", desc: "Mussarela, bacalhau e cebola", precos: { grande: 98, media: 85 } },
+  { nome: "Bacon", desc: "Bacon, queijo, tomate", precos: { grande: 70, media: 65 } },
+  { nome: "Baianinha", desc: "Mussarela, frango, presunto, calabresa, pimenta e cebola", precos: { grande: 85, media: 70 } },
+  { nome: "Banana da Terra com Carne Seca", desc: "Mussarela, banana da terra, carne seca e catupiry", precos: { grande: 85, media: 75 } },
+  { nome: "Bela Napoli", desc: "Mussarela, lombo, camarão e catupiry", precos: { grande: 90, media: 85 } },
+  { nome: "Bolonhesa C/ Carne de Sol", desc: "", precos: { grande: 85, media: 75 } },
+  { nome: "Calabresa", desc: "Mussarela, calabresa e cebola", precos: { grande: 70, media: 65 } },
+  { nome: "Calacatu", desc: "Mussarela, calabresa ralada e catupiry", precos: { grande: 75, media: 70 } },
+  { nome: "Camarão", desc: "Mussarela, camarão e catupiry", precos: { grande: 100, media: 90 } },
+  { nome: "Cinco Queijos", desc: "Mussarela, provolone, parmesão, cheddar e catupiry", precos: { grande: 90, media: 80 } },
+  { nome: "Francesa", desc: "Mussarela, presunto, ervilha, catupiry e batata palha", precos: { grande: 80, media: 70 } },
+  { nome: "Frango", desc: "Mussarela e frango", precos: { grande: 70, media: 65 } },
+  { nome: "Frango Catupiry", desc: "Mussarela, catupiry e frango", precos: { grande: 80, media: 75 } },
+  { nome: "Frango com Bacon", desc: "", precos: { grande: 80, media: 75 } },
+  { nome: "Lombinho", desc: "Mussarela e lombo canadense", precos: { grande: 90, media: 80 } },
+  { nome: "Margherita", desc: "Mussarela, manjericão e tomate", precos: { grande: 75, media: 65 } },
+  { nome: "Mexicana", desc: "Mussarela, calabresa, bacon, champignon, ovos, cebola, pimentão, pimenta e calabresa", precos: { grande: 95, media: 85 } },
+  { nome: "Milho", desc: "Mussarela e milho", precos: { grande: 70, media: 65 } },
+  { nome: "Mussarela", desc: "Mussarela, Parmesão", precos: { grande: 65, media: 60 } },
+  { nome: "Palmito", desc: "Mussarela e palmito", precos: { grande: 90, media: 80 } },
+  { nome: "Palmito de Jaca", desc: "", precos: { grande: 85, media: 75 } },
+  { nome: "Pepperoni", desc: "Mussarela e pepperoni", precos: { grande: 95, media: 85 } },
+  { nome: "Peru", desc: "Mussarela, peito de peru, champignon, cebola e tomate", precos: { grande: 95, media: 85 } },
+  { nome: "Portuguesa", desc: "Mussarela, presunto, ovos, tomate, pimentão e cebola", precos: { grande: 75, media: 65 } },
+  { nome: "Primavera", desc: "Mussarela, frango, presunto e milho", precos: { grande: 70, media: 65 } },
+  { nome: "Quatro Queijos", desc: "Mussarela, parmesão, catupiry e provolone", precos: { grande: 80, media: 75 } },
+  { nome: "Romana", desc: "Mussarela, atum, palmito e ervilha", precos: { grande: 90, media: 80 } },
+  { nome: "Sabor Caseiro", desc: "Atum, frango, ovos, milho, ervilha e catupiry", precos: { grande: 75, media: 70 } },
+  { nome: "Salame", desc: "Mussarela, salame e tomate", precos: { grande: 85, media: 80 } },
+  { nome: "Tomate Seco", desc: "Mussarela, tomate seco e cebola", precos: { grande: 85, media: 75 } },
+  { nome: "Vegetariana", desc: "Mussarela, palmito, champignon, ervilha e milho", precos: { grande: 90, media: 80 } },
+  { nome: "Romeu e Julieta", desc: "Mussarela, goiabada e creme de leite", precos: { grande: 75, media: 65 }, doce: true }
+];
+
+/* ---------- 4) CARDÁPIO (abas e itens) ---------- */
+// Cada aba é um grupo. Cada item: nome, preco, desc (descrição) e foto.
+const MENU = {
+  "Petiscos": [
+    { nome: "Mista Aperitivo", preco: 90, desc: "Contra filé e calabresa", foto: "img/mista.jpg" },
+    { nome: "Picanha Aperitivo com Fritas", preco: 95, desc: "", foto: "img/picanha.jpg" },
+    { nome: "Contra Filé com Fritas", preco: 90, desc: "", foto: "img/contrafile.jpg" },
+    { nome: "Cupim com Fritas", preco: 95, desc: "", foto: "" },
+    { nome: "Carne de Sol Aperitivo com Fritas", preco: 85, desc: "", foto: "img/carnesol.jpg" },
+    { nome: "Filé de Frango com Fritas", preco: 75, desc: "", foto: "img/fileFrango.jpg" },
+    { nome: "Carne de Sol com Aipim, Aperitivo com Fritas", preco: 85, desc: "", foto: "img/carnesolaipim.jpg" }
+  ],
+  "Porções": [
+    { nome: "Queijo, Salame, Azeitonas e Presunto", preco: 65, desc: "", foto: "" },
+    { nome: "Camarão Alho e Óleo", preco: 85, desc: "", foto: "img/camaraoAlho.jpg" },
+    { nome: "Camarão na Cerveja", preco: 90, desc: "", foto: "img/camaraoCerveja.jpg" },
+    { nome: "Mandiokita (Aipim Frito)", preco: 50, desc: "", foto: "img/mandiokita.jpg" },
+    { nome: "Tábua de Frios", preco: 85, desc: "Mussarela, provolone, queijo lanche, salame, presunto e azeitonas", foto: "" }
+  ],
+  "Batata Frita": [
+    { nome: "Meia Batata", preco: 30, desc: "", foto: "img/batata.jpg" },
+    { nome: "Batata Frita", preco: 49, desc: "", foto: "img/batata.jpg" },
+    { nome: "Batata Suprema", preco: 60, desc: "Cheddar e bacon", foto: "img/suprema.jpg" }
+  ],
+  "Bolinhos Gourmet": [
+    { nome: "Bacalhau", preco: 50, desc: "", foto: "" },
+    { nome: "Queijo", preco: 40, desc: "", foto: "" },
+    { nome: "Carne de Sol com Coalho", preco: 50, desc: "", foto: "" },
+    { nome: "Fumeiro com Provolone", preco: 50, desc: "", foto: "" }
+  ],
+  "Camarão Gourmet": [
+    { nome: "Encapotado com Queijo Coalho", preco: 60, desc: "", foto: "" },
+    { nome: "Encapotado com Provolone", preco: 60, desc: "", foto: "" },
+    { nome: "Encapotado com 4 Queijos", preco: 60, desc: "", foto: "" },
+    { nome: "Encapotado de Cream Cheese", preco: 60, desc: "", foto: "" }
+  ],
+  "Bebidas": [
+    { nome: "Água sem Gás 500 ml", preco: 4, desc: "", foto: "" },
+    { nome: "Água com Gás 500 ml", preco: 5, desc: "", foto: "" },
+    { nome: "Água Tônica Lata 300 ml", preco: 7, desc: "", foto: "img/tonica.jpg" },
+    { nome: "Aquarios / H2O", preco: 9, desc: "", foto: "" },
+    { nome: "Bebida Mista Delvale", preco: 5, desc: "", foto: "img/delvale.jpg" },
+    { nome: "Coca-Cola Lata 300 ml", preco: 8, desc: "", foto: "img/cocalata.jpg" },
+    { nome: "Coca-Cola 1 L", preco: 12, desc: "", foto: "img/coca1l.jpg" },
+    { nome: "Fanta Lata 300 ml", preco: 8, desc: "", foto: "img/fanta.jpg" },
+    { nome: "Guaraná Antárctica Lata 300 ml", preco: 8, desc: "", foto: "img/guarana.jpg" },
+    { nome: "Guaraná 1 L", preco: 12, desc: "", foto: "" },
+    { nome: "Energético Monster", preco: 15, desc: "", foto: "" },
+    { nome: "Energético Red Bull", preco: 15, desc: "", foto: "" }
+  ]
+};
+
+/* ---------- 5) MAIS PEDIDAS (carrossel) ---------- */
+// tipo "pizza": usa o sabor da lista de pizzas acima (pelo nome exato).
+// tipo "item":  você escreve o nome, preço, descrição e foto.
+const MAIS_PEDIDAS = [
+  { tipo: "pizza", pizza: "Calabresa",       titulo: "Calabresa",                          foto: "img/calabresa.jpg" },
+  { tipo: "pizza", pizza: "Margherita",      titulo: "Tomate com manjericão (Margherita)", foto: "img/tomate-manjericao.jpg" },
+  { tipo: "item",  nome: "Picanha com Fritas", preco: 95, desc: "", foto: "img/picanha.jpg" },
+  { tipo: "item",  nome: "Camarão Alho e Óleo", preco: 85, desc: "", foto: "img/camaraoAlho.jpg" },
+  { tipo: "item",  nome: "Bolinho de Bacalhau", preco: 50, desc: "", foto: "" }
+];
